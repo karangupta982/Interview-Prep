@@ -5,6 +5,8 @@ Strings are used to represent text data and support indexing, slicing, iteration
 
 Internally, Python strings are stored as **contiguous memory blocks** of characters (Unicode-aware).
 
+In python, char datatype does not exist.
+
 ---
 
 # 2. Properties & Characteristics
@@ -29,6 +31,7 @@ s = 'hello'                 # single quotes
 s = """hello"""             # multiline string
 s = str(123)                # conversion
 s = "hello" * 3             # repetition → 'hellohellohello'
+# ord('a') gives the ascii value of character of string
 ```
 
 ---
@@ -198,8 +201,42 @@ s.rstrip()
 * Strings are stored as **immutable contiguous arrays** of Unicode characters.
 * Any modification creates a **new string**.
 * Python optimizes small strings via **string interning**.
+
+**String interning** means Python **reuses the same memory** for certain **small / common strings** instead of creating new ones.
+
+Example:
+
+```python
+a = "hello"
+b = "hello"
+
+a is b   # True (often)
+```
+
+Python stores one `"hello"` object and both variables point to it.
+
 * Immutability allows strings to be **hashable** and safe as dict keys.
 * Excessive concatenation in loops is inefficient → use `join()`.
+**Exact meaning:**
+
+Using `+` to concatenate strings in a loop is inefficient because **each `+` creates a new string**.
+
+Bad:
+
+```python
+s = ""
+for i in words:
+    s += i
+```
+
+Good:
+
+```python
+s = "".join(words)
+```
+
+`join()` builds the string **once**, so it’s faster.
+
 
 ---
 
