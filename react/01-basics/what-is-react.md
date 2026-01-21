@@ -2,7 +2,7 @@
 
 ## What is React?
 
-React is a **JavaScript library for building user interfaces**, developed and maintained by **Facebook (Meta)**.  
+React is a **JavaScript library for building user interfaces**.  
 It allows developers to build **component-based**, **declarative**, and **efficient** front-end applications.
 
 ---
