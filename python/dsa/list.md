@@ -2,7 +2,7 @@
 
 # 1. Introduction
 
-A **list** in Python is a **dynamic, mutable sequence** used to store an ordered collection of items.
+A **list** in Python is a **dynamic(automatic grows and shrinks), mutable sequence** used to store an ordered collection of items.
 It supports indexing, slicing, insertion, deletion, iteration, and can hold elements of **mixed data types**.
 
 Internally, Python lists are implemented as **dynamic arrays** (contiguous memory storing references).
@@ -26,6 +26,7 @@ Internally, Python lists are implemented as **dynamic arrays** (contiguous memor
 
 ```python
 lst = []                     # empty list
+lst = [0]*5                  # [0,0,0,0,0]
 lst = [1, 2, 3]              # literal
 lst = list(range(5))         # from range → [0, 1, 2, 3, 4]
 lst = list("abc")            # from iterable → ['a', 'b', 'c']
