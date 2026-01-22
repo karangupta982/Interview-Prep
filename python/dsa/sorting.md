@@ -1,279 +1,295 @@
 # 1. Introduction
 
-A **string** in Python is an **immutable sequence of Unicode characters**.
-Strings are used to represent text data and support indexing, slicing, iteration, and many built-in operations.
+**Sorting** is the process of arranging elements in a specific order (ascending or descending).
+Sorting is a fundamental operation used to optimize searching, grouping, comparison-based problems, and many algorithms.
 
-Internally, Python strings are stored as **contiguous memory blocks** of characters (Unicode-aware).
+Python provides **built-in sorting** as well as supports understanding of **classical sorting algorithms** for interviews.
 
 ---
 
 # 2. Properties & Characteristics
 
-| Property        | Explanation                           |
-| --------------- | ------------------------------------- |
-| Immutable       | Cannot be modified after creation     |
-| Ordered         | Characters have fixed positions       |
-| Indexing        | Supports positive & negative indexing |
-| Iterable        | Can be looped character by character  |
-| Hashable        | Can be used as dictionary keys        |
-| Unicode support | Handles all international characters  |
+| Property               | Explanation                             |
+| ---------------------- | --------------------------------------- |
+| Order-based            | Rearranges elements based on comparison |
+| Comparison-based       | Most sorts compare elements             |
+| In-place / Not         | Some modify original data               |
+| Stable / Unstable      | Stability preserves relative order      |
+| Time complexity varies | Depends on algorithm                    |
 
 ---
 
-# 3. Syntax & Initialization
+# 3. Python Built-in Sorting
+
+### `sorted()` – returns new list
 
 ```python
-s = ""                      # empty string
-s = "hello"                 # string literal
-s = 'hello'                 # single quotes
-s = """hello"""             # multiline string
-s = str(123)                # conversion
-s = "hello" * 3             # repetition → 'hellohellohello'
+arr = [3, 1, 4]
+res = sorted(arr)
+```
+
+* Does **not** modify original list
+* Works on any iterable
+* **Stable**
+
+**Time:** O(n log n)
+
+---
+
+### `list.sort()` – in-place
+
+```python
+arr.sort()
+```
+
+* Modifies original list
+* Faster than `sorted()`
+* **Stable**
+
+**Time:** O(n log n)
+
+---
+
+### Sorting with `key`
+
+```python
+arr.sort(key=len)
+sorted(words, key=lambda x: x[1])
+```
+
+Note: Key function applied once per element.
+**Time:** O(n log n)
+
+---
+
+### Reverse sorting
+
+```python
+arr.sort(reverse=True)
 ```
 
 ---
 
-# 4. Iteration Techniques
+# 4. Common Sorting Algorithms (Interview Focus)
 
-### Basic for-loop
+---
+
+## Bubble Sort
+
+Repeatedly swaps adjacent elements if out of order.
 
 ```python
-for ch in s:
-    print(ch)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
 ```
 
-### While loop
+* **Stable**
+* **In-place**
+
+**Time:** O(n²)
+**Space:** O(1)
+
+---
+
+## Selection Sort
+
+Selects minimum element and places it at correct position.
 
 ```python
-i = 0
-while i < len(s):
-    print(s[i])
-    i += 1
+for i in range(n):
+    min_idx = i
+    for j in range(i+1, n):
+        if a[j] < a[min_idx]:
+            min_idx = j
+    a[i], a[min_idx] = a[min_idx], a[i]
 ```
 
-### enumerate()
+* **Not stable**
+* **In-place**
+
+**Time:** O(n²)
+**Space:** O(1)
+
+---
+
+## Insertion Sort
+
+Builds sorted array one element at a time.
 
 ```python
-for idx, ch in enumerate(s):
-    print(idx, ch)
+for i in range(1, n):
+    key = a[i]
+    j = i - 1
+    while j >= 0 and a[j] > key:
+        a[j+1] = a[j]
+        j -= 1
+    a[j+1] = key
 ```
 
-### List comprehension
+* **Stable**
+* **In-place**
+* Best for nearly sorted data
+
+**Time:** O(n²), best O(n)
+
+---
+
+## Merge Sort
+
+Divide-and-conquer sorting algorithm.
 
 ```python
-chars = [ch for ch in s]
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
 ```
 
-### Iterating indices
+* **Stable**
+* **Not in-place**
+
+**Time:** O(n log n)
+**Space:** O(n)
+
+---
+
+## Quick Sort
+
+Partition-based divide-and-conquer.
 
 ```python
-for i in range(len(s)):
-    print(i, s[i])
+def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
 ```
 
+* **Not stable**
+* Average fast
+
+**Time:**
+
+* Avg: O(n log n)
+* Worst: O(n²)
+
 ---
 
-# 5. Common Operations
+## Heap Sort
 
-(Code + short note + time complexity)
-
----
-
-### Accessing
+Uses heap data structure.
 
 ```python
-ch = s[2]
+import heapq
+heapq.heapify(arr)
+sorted_arr = [heapq.heappop(arr) for _ in range(len(arr))]
 ```
 
-Note: Direct index lookup.
-**Time: O(1)**
+* **Not stable**
+* **In-place conceptually**
+
+**Time:** O(n log n)
 
 ---
 
-### Slicing
+# 5. Stability in Sorting
+
+A sorting algorithm is **stable** if it preserves the relative order of equal elements.
+
+Example:
 
 ```python
-sub = s[1:4]
+[(1,'a'), (1,'b')] → stable keeps ('a') before ('b')
 ```
 
-Note: Creates a new string.
-**Time: O(k)**
+Python’s `sort()` and `sorted()` are **stable**.
 
 ---
 
-### Concatenation
+# 6. Internal Implementation (TimSort)
 
-```python
-s2 = s + "world"
-```
+Python uses **TimSort**:
 
-Note: New string created.
-**Time: O(n + m)**
+* Hybrid of **Merge Sort + Insertion Sort**
+* Optimized for real-world data
+* Detects already sorted runs
 
----
+Properties:
 
-### Updating (not allowed directly)
-
-```python
-# s[0] = 'H' ❌ (TypeError)
-s = "H" + s[1:]
-```
-
-Note: Strings are immutable.
-**Time: O(n)**
+* **Stable**
+* **O(n log n)** worst-case
+* **O(n)** best-case
 
 ---
 
-### Searching
+# 7. When to Use Which Sort
 
-```python
-idx = s.find("lo")
-exists = "lo" in s
-```
-
-Note: Linear scan.
-**Time: O(n)**
-
----
-
-### Replace
-
-```python
-s2 = s.replace("l", "x")
-```
-
-Note: Returns new string.
-**Time: O(n)**
+| Scenario               | Best Choice              |
+| ---------------------- | ------------------------ |
+| General purpose        | `sort()` / `sorted()`    |
+| Nearly sorted data     | Insertion Sort / TimSort |
+| Guaranteed performance | Merge Sort               |
+| Memory constrained     | Heap Sort                |
+| Interview explanation  | Quick Sort / Merge Sort  |
 
 ---
 
-### Split
+# 8. Time Complexity Summary
 
-```python
-parts = s.split(" ")
-```
-
-Note: Splits into list of strings.
-**Time: O(n)**
-
----
-
-### Join
-
-```python
-s2 = "-".join(["a", "b", "c"])
-```
-
-Note: Efficient string building.
-**Time: O(n)**
+| Algorithm | Best       | Avg        | Worst      | Stable |
+| --------- | ---------- | ---------- | ---------- | ------ |
+| Bubble    | O(n)       | O(n²)      | O(n²)      | Yes    |
+| Selection | O(n²)      | O(n²)      | O(n²)      | No     |
+| Insertion | O(n)       | O(n²)      | O(n²)      | Yes    |
+| Merge     | O(n log n) | O(n log n) | O(n log n) | Yes    |
+| Quick     | O(n log n) | O(n log n) | O(n²)      | No     |
+| Heap      | O(n log n) | O(n log n) | O(n log n) | No     |
+| TimSort   | O(n)       | O(n log n) | O(n log n) | Yes    |
 
 ---
 
-### Case conversion
+# 9. Interview Concepts
 
-```python
-s.upper()
-s.lower()
-s.title()
-```
+### Why is Python sort so fast?
 
-**Time: O(n)**
+Because TimSort exploits existing order and minimizes comparisons.
 
----
+### Why is Quick Sort not stable?
 
-### Strip whitespace
+Swapping across partitions disrupts relative order.
 
-```python
-s.strip()
-s.lstrip()
-s.rstrip()
-```
+### Why is Merge Sort not in-place?
 
-**Time: O(n)**
+Requires auxiliary arrays for merging.
 
----
+### Why avoid Bubble Sort?
 
-# 7. Internal Implementation Details
+Inefficient for large datasets.
 
-* Strings are stored as **immutable contiguous arrays** of Unicode characters.
-* Any modification creates a **new string**.
-* Python optimizes small strings via **string interning**.
-* Immutability allows strings to be **hashable** and safe as dict keys.
-* Excessive concatenation in loops is inefficient → use `join()`.
+### Why is stability important?
+
+Important when sorting complex objects with multiple keys.
 
 ---
 
-# 8. When to Use This Data Structure
+# 10. Theoretical Interview Questions (with answers)
 
-Use strings when:
+### Q1: What sorting algorithm does Python use?
 
-* Handling text data.
-* Keys in dictionaries.
-* Pattern matching, parsing, serialization.
+TimSort.
 
-Avoid when:
+### Q2: Why is TimSort adaptive?
 
-* Frequent modifications → convert to list first.
-* Large string concatenation in loops → use list + join.
+It adjusts based on existing order in data.
 
----
+### Q3: Why is Heap Sort not stable?
 
-# 9. Time Complexity Summary
+Heap restructuring changes relative order.
 
-| Operation     | Complexity |
-| ------------- | ---------- |
-| Index access  | O(1)       |
-| Slice         | O(k)       |
-| Concatenation | O(n + m)   |
-| Search        | O(n)       |
-| Replace       | O(n)       |
-| Split         | O(n)       |
-| Join          | O(n)       |
+### Q4: Which sorting algorithm is best for linked lists?
 
----
+Merge Sort.
 
-# 10. Interview Concepts
+### Q5: Why does `key` improve performance?
 
-### Why are strings immutable?
+Key is computed once per element, reducing comparisons.
 
-Immutability allows safe sharing, hashing, caching, and performance optimizations.
-
-### Why is join faster than concatenation?
-
-`join()` allocates memory once; `+` creates many intermediate strings.
-
-### Why are strings hashable?
-
-Their value never changes, ensuring consistent hash values.
-
-### How does slicing work internally?
-
-Python copies selected characters into a new memory block.
-
-### Why is string search O(n)?
-
-Characters must be scanned sequentially.
-
----
-
-# 11. Theoretical Interview Questions (with answers)
-
-### Q1: Why can't strings be modified in place?
-
-Because they are immutable; any change requires creating a new string.
-
-### Q2: Why does `s += "a"` inside a loop perform poorly?
-
-Each operation creates a new string → O(n²) overall.
-
-### Q3: Why is `"a" in s` faster than manual looping?
-
-Implemented in optimized C code.
-
-### Q4: Why are strings preferred over char arrays in Python?
-
-Built-in safety, Unicode support, rich API.
-
-### Q5: How does Python store Unicode strings efficiently?
-
-Uses flexible internal representation (1, 2, or 4 bytes per character).
