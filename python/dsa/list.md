@@ -7,6 +7,63 @@ It supports indexing, slicing, insertion, deletion, iteration, and can hold elem
 
 Internally, Python lists are implemented as **dynamic arrays** (contiguous memory storing references).
 
+int_min = float('-inf')
+
+List of n empty tuples
+
+```python
+n = 5
+lst = [() for _ in range(n)]
+
+for i in range(n-1, -1, -1):   # back iteration 
+```
+---
+
+```python
+ch.isalnum()
+```
+
+Returns:
+
+* `True` → letter or digit
+* `False` → otherwise
+
+Example:
+
+```python
+'a'.isalnum()   # True
+'9'.isalnum()   # True
+'#'.isalnum()   # False
+```
+
+---
+
+## 2D empty array (rows × cols)
+
+```python
+rows, cols = 3, 4
+arr2d = [[0]*cols for _ in range(rows)]
+```
+
+Example result:
+
+```python
+[
+ [0, 0, 0, 0],
+ [0, 0, 0, 0],
+ [0, 0, 0, 0]
+]
+```
+
+---
+
+## 3D empty array (x × y × z)
+
+```python
+x, y, z = 2, 3, 4
+arr3d = [[[0]*z for _ in range(y)] for _ in range(x)]
+```
+
 ---
 
 # 2. Properties & Characteristics
@@ -31,6 +88,39 @@ lst = [1, 2, 3]              # literal
 lst = list(range(5))         # from range → [0, 1, 2, 3, 4]
 lst = list("abc")            # from iterable → ['a', 'b', 'c']
 lst = [x for x in range(5)]  # list comprehension
+```
+## 2D empty array (rows × cols)
+
+```python
+rows, cols = 3, 4
+arr2d = [[0]*cols for _ in range(rows)]
+```
+
+Example result:
+
+```python
+[
+ [0, 0, 0, 0],
+ [0, 0, 0, 0],
+ [0, 0, 0, 0]
+]
+```
+
+---
+
+## 3D empty array (x × y × z)
+
+```python
+x, y, z = 2, 3, 4
+arr3d = [[[0]*z for _ in range(y)] for _ in range(x)]
+```
+
+---
+
+## ⚠️ What NOT to do
+
+```python
+arr = [[0]*cols]*rows      # ❌ wrong (shared rows)
 ```
 
 ---
