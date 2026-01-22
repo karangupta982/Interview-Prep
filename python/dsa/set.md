@@ -7,6 +7,10 @@ It is implemented using a **hash table**, giving **O(1)** average-time insertion
 
 Sets automatically remove duplicates and are ideal for fast lookups, membership checks, and mathematical set operations.
 
+set is mutable
+
+Mutable objects cannot be hashable
+
 ---
 
 # 2. Properties & Characteristics
