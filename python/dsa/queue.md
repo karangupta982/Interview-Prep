@@ -118,7 +118,8 @@ Note: Thread-safe Queue does *not* support direct indexing.
 ### Check empty
 
 ```python
-is_empty = len(q) == 0
+is_empty = len(q) == 0        # deque
+is_empty = q.empty()         # Queue
 ```
 
 **Time: O(1)**
@@ -126,9 +127,8 @@ is_empty = len(q) == 0
 ### Size
 
 ```python
-size = len(q)
-# or for Queue:
-size = q.qsize()
+size = len(q)                # deque
+size = q.qsize()             # Queue
 ```
 
 **Time: O(1)**
@@ -140,6 +140,77 @@ q.clear()   # deque only
 ```
 
 **Time: O(n)**
+
+---
+
+# 6. Methods by Queue Type
+
+## 6.1 deque (Double-Ended Queue)
+
+```python
+append(x)        # add to rear
+appendleft(x)    # add to front
+pop()            # remove from rear
+popleft()        # remove from front
+extend(iterable) # add multiple to rear
+extendleft(it)   # add multiple to front
+rotate(k)        # rotate elements
+clear()          # remove all
+
+from collections import deque
+
+q = deque([10, 20, 30])
+
+q[0]    # 10  (front)
+q[-1]   # 30  (rear)
+
+```
+
+
+
+All operations at ends are **O(1)**.
+
+---
+
+## 6.2 queue.Queue (Thread-safe FIFO)
+
+```python
+put(x)           # enqueue
+get()            # dequeue
+empty()          # check empty
+full()           # check full
+qsize()          # current size
+task_done()      # signal task completion
+join()           # wait for all tasks
+```
+
+Used in **multi-threading**.
+
+---
+
+## 6.3 Priority Queue (heapq)
+
+```python
+import heapq
+heapq.heappush(h, x)
+heapq.heappop(h)
+h[0]              # peek min
+```
+
+Min-heap based priority queue.
+
+---
+
+## 6.4 Circular Queue (conceptual)
+
+```python
+enqueue(x)
+dequeue()
+isFull()
+isEmpty()
+```
+
+Implemented using array + modulo indexing.
 
 ---
 
