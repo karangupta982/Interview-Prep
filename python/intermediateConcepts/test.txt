@@ -1,0 +1,5 @@
+python
+AWS
+Docker
+Linux
+kubernetes
