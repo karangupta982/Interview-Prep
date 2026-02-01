@@ -41,6 +41,14 @@ d = {x: x*x for x in range(5)}            # comprehension
 d = dict.fromkeys(["a", "b"], 0)          # default values
 len = len(d)                              # size
 isEmpty = not d                          # empty?
+
+from collections import defaultdict
+
+mp = defaultdict(list)
+
+# If a key does not exist
+# Python automatically assigns [] as its value
+
 ```
 
 ---
