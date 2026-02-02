@@ -1,0 +1,7 @@
+gpt: https://chatgpt.com/c/697b6f26-285c-8321-9544-0666cce6beed
+
+
+claude: https://claude.ai/chat/facdbc27-94c3-440b-802e-22d5de4846da
+
+
+claude main: https://claude.ai/chat/1a698bf7-4ec4-4537-b9cd-c4482d21c07c
