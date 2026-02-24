@@ -376,6 +376,50 @@ The double asterisk (**) is used to capture keyword arguments and their values i
   from mypkg import utils
   ```
 
+  ### Why do we create packages in Python? (Interview-ready, exact)
+
+We create **packages** in Python to **organize related modules into a logical structure**, making large codebases easier to **manage, reuse, and scale**.
+
+---
+
+## Main reasons
+
+1. **Code organization**
+
+   * Groups related functionality together
+   * Avoids dumping everything in one file
+
+2. **Namespace management**
+
+   * Prevents **name collisions** between modules
+   * Same module name can exist in different packages
+
+3. **Scalability**
+
+   * Makes large applications maintainable
+   * Enables clean project structure
+
+4. **Reusability**
+
+   * Packages can be reused across projects
+   * Can be published and installed (`pip install`)
+
+5. **Access control**
+
+   * `__init__.py` can control what is exposed
+   * Clean public API for the package
+
+6. **Modular development**
+
+   * Different teams can work on different packages independently
+
+---
+
+### One-line interview answer
+
+> Packages are created in Python to logically group related modules, manage namespaces, improve maintainability, and enable scalable and reusable code organization.
+
+
 ---
 
 ### Important modern clarification (Python ≥ 3.3)
