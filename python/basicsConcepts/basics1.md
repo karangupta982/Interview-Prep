@@ -214,8 +214,12 @@ dct = {"name": "Karan", "roll": "0101cs"}
 
 ## 15. Important Interview Notes
 
-* Python uses **dynamic typing**
-* Memory allocation handled automatically
+* Python uses **dynamic typing**: Dynamic typing means you do not have to declare a variable's data type, and its type can change while the program runs. Python figures out the type automatically based on the value you assign 
+* Memory allocation handled automatically: This means Python automatically reserves RAM when you create data and frees up that RAM when the data is no longer needed.
+    - Automatic allocation. When you create a variable, list, or object, Python's built-in memory manager automatically finds space for it in a reserved area of memory called the private heap.
+    - Reference counting. Python keeps track of how many variable names are currently pointing to each object in memory.
+    - Garbage collection. The moment an object has zero variables pointing to it (for example, when you overwrite a variable or a function finishes running), Python's garbage collector automatically deletes it to free up space
 * Strings are immutable
 * `None` is a datatype (`NoneType`)
 * Use `ord()` for character math
+
