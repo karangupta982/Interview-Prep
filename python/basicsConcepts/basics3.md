@@ -247,6 +247,8 @@ finally:
 * Dictionaries use hashing → fast lookup
 * `*args` → tuple
 * `**kwargs` → dictionary
-* Python has **no compile-time errors**
+* Python does compile your source code into bytecode (.pyc files) behind the scenes right before executing it. Because of this brief internal step, there is one category of error Python catches before running line 1:
+    - Syntax and Indentation Errors. If you forget a colon :, leave a parenthesis unclosed, or mess up indentation, Python immediately stops with a SyntaxError or IndentationError before executing any lines.
+    - Everything else is a Runtime Error. Mistakes like NameError (misspelled variable), TypeError (adding a string and a number), or ZeroDivisionError only appear while the program is actively running.
 * Exception handling is runtime-based
 * Formatting gives fine control over output
