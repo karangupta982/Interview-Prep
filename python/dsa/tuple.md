@@ -32,6 +32,18 @@ t = tuple([1, 2, 3])          # from iterable
 t = tuple("abc")              # from string
 t = (5,)                      # single-element tuple (note the comma)
 t = (1, 2, (3, 4))            # nested tuple
+
+# 1. Hashable tuple (contains only an int and a string)
+valid_tuple = (101, "Alice")
+print(hash(valid_tuple))      # Works! Gives a numeric hash value
+
+# Can be used as a dictionary key
+student_grades = {valid_tuple: "A"}  # Valid!
+
+# 2. Unhashable tuple (contains a mutable list)
+invalid_tuple = (101, ["Math", "Science"])
+# hash(invalid_tuple)         # Raises TypeError: unhashable type: 'list'
+# bad_dict = {invalid_tuple: "A"}  # Also raises TypeError!
 ```
 
 ---
